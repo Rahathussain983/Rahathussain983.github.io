@@ -3,10 +3,371 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>Rahat Hussain | Portfolio & CV</title>
+    <style>
+        /* Modern CSS Variables & Reset */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-color: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --border-color: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        /* Executive Header */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-color);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .location {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        /* Navigation / Contact Actions */
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--accent-color);
+            color: #0f172a;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-muted);
+        }
+
+        /* Section Typography */
+        section {
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: var(--text-main);
+            margin-bottom: 24px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        p.summary {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        /* Experience & Project Cards */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-color);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .role {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .date {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .company {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .description-list {
+            padding-left: 20px;
+            color: var(--text-muted);
+        }
+
+        .description-list li {
+            margin-bottom: 6px;
+        }
+
+        /* Technical Expertise Table */
+        .skills-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .skills-row {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .skills-row:last-child {
+            border-bottom: none;
+        }
+
+        .skills-category {
+            width: 30%;
+            padding: 16px;
+            font-weight: 700;
+            color: var(--accent-color);
+            background-color: rgba(15, 23, 42, 0.3);
+            vertical-align: top;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .skills-list {
+            width: 70%;
+            padding: 16px;
+            color: var(--text-main);
+            vertical-align: top;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding-top: 24px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 60px;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 680px) {
+            h1 { font-size: 2.2rem; }
+            .card-header { flex-direction: column; gap: 4px; }
+            .date { margin-bottom: 4px; }
+            .skills-table, .skills-row, .skills-category, .skills-list {
+                display: block;
+                width: 100%;
+            }
+            .skills-category {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                padding-bottom: 8px;
+            }
+            .btn { width: 100%; justify-content: center; }
+        }
+    </style>
 </head>
 <body>
-    <h1>Welcome to my Portfolio Website!</h1>
-    <p>Site is currently under construction.</p>
+
+    <div class="container">
+        
+        <!-- Executive Header Section -->
+        <header>
+            <h1>Rahat Hussain</h1>
+            <div class="subtitle">Founder & CEO, Umbrella</div>
+            <p class="location">📍 Naushahro Feroze, Sindh, Pakistan</p>
+            
+            <div class="contact-buttons">
+                <a href="mailto:larikrahathsain983@gmail.com" class="btn">Email Me</a>
+                <a href="https://wa.me/923263832646" target="_blank" class="btn btn-secondary">Connect on WhatsApp</a>
+            </div>
+        </header>
+
+        <!-- Professional Summary -->
+        <section id="summary">
+            <h2>Professional Summary</h2>
+            <p class="summary">
+                Forward-thinking technology entrepreneur and software developer with a proven track record of architecting scalable applications and integrating artificial intelligence frameworks. As the Founder and CEO of Umbrella, experienced in directing cross-functional dynamics and deploying cloud-ready systems. Proficient in machine learning pipelines, computer vision systems, and modern software design principles. Driven by engineering highly computational yet accessible digital platforms.
+            </p>
+        </section>
+
+        <!-- Professional Experience -->
+        <section id="experience">
+            <h2>Professional Experience</h2>
+            
+            <!-- Umbrella -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="role">Founder & Chief Executive Officer</span>
+                    <span class="date">May 2026 – Present</span>
+                </div>
+                <span class="company">Umbrella</span>
+                <ul class="description-list">
+                    <li>Spearheading the business architecture, operational strategy, and technological vision of a hybrid social and professional network designed specifically for global freelancers.</li>
+                    <li>Overseeing database configuration, secure web hosting architectures, and functional software development milestones.</li>
+                    <li>Directing specialized core team structures across social marketing, product scaling strategies, and monetization optimization funnels.</li>
+                </ul>
+            </div>
+
+            <!-- HexSoftwares -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="role">Software Developer</span>
+                    <span class="date">2026</span>
+                </div>
+                <span class="company">HexSoftwares</span>
+                <ul class="description-list">
+                    <li>Designed, tested, and shipped performant application modules, integrating modern development patterns to improve processing cycles.</li>
+                    <li>Collaborated actively within agile engineering tracks to implement optimized codebases for internal system operations.</li>
+                    <li>Conducted functional code reviews, ensuring standard formatting, debugging system bottlenecks, and maintaining stable git version histories.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Key Technical Projects -->
+        <section id="projects">
+            <h2>Key Technical Projects</h2>
+            
+            <!-- Project 1 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="role">Real-Time AI Emotion Detection System</span>
+                    <span class="date">Project Lead</span>
+                </div>
+                <span class="company">Computer Vision Pipeline</span>
+                <ul class="description-list">
+                    <li>Engineered a production-ready computer vision pipeline using Python and advanced Hugging Face emotional analytics transformer layers.</li>
+                    <li>Built an intuitive user dashboard environment leveraging Streamlit to perform frame-by-frame webcam feeds computation instantly.</li>
+                </ul>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="role">ML Personality Prediction System</span>
+                    <span class="date">Core Engineer</span>
+                </div>
+                <span class="company">Natural Language Processing</span>
+                <ul class="description-list">
+                    <li>Developed an AI system structured to parse digital CV documentation using customized text extraction models.</li>
+                    <li>Applied behavioral evaluation scoring rules to categorize candidate personality indicators, creating data points that dramatically optimize enterprise recruiting strategies.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section id="education">
+            <h2>Education</h2>
+            <div class="card">
+                <div class="card-header">
+                    <span class="role">Bachelor of Science in Information Technology (BSIT)</span>
+                    <span class="date">Expected Graduation: 2029</span>
+                </div>
+                <span class="company">University Level Study — Batch BSIT26</span>
+            </div>
+        </section>
+
+        <!-- Technical Expertise Table Layout -->
+        <section id="skills">
+            <h2>Technical Expertise</h2>
+            <table class="skills-table">
+                <tr class="skills-row">
+                    <td class="skills-category">Languages & Frameworks</td>
+                    <td class="skills-list">Python, JavaScript, HTML5, CSS3, SQL</td>
+                </tr>
+                <tr class="skills-row">
+                    <td class="skills-category">AI & Machine Learning</td>
+                    <td class="skills-list">Hugging Face, Streamlit, Computer Vision, Prompt Engineering, Algorithmic Data Modeling</td>
+                </tr>
+                <tr class="skills-row">
+                    <td class="skills-category">Tools & Architecture</td>
+                    <td class="skills-list">Git, GitHub Enterprise, Bolt.new, Lovable, Cloud Hosting, Agile Workflow Architecture</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Rahat Hussain. Built for global scalability.</p>
+        </footer>
+
+    </div>
+
 </body>
 </html>
